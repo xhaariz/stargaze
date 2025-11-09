@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <title>dashboard</title>
+</head>
+<body>
+    <header class="main-header">
+        <h1 id="titulo-dashboard">Bienvenid@ {{ session['nombre'] }}</h1>
+        <form id="logout-form" action="/cerrar_sesion" method="POST">
+            <button type="submit" class="btn btn-secondary">Cerrar sesión</button>
+        </form>
+    </header>
+
+    <main class="contenido-dashboard">
+        <!-- Nueva publicación -->
+        <section class="card nueva-publicacion" id="nueva-publicacion">
+            <h2 class="card-title">Nueva publicación</h2>
+            <form id="form-publicacion" action="/crear_publicacion" method="POST">
+                <div class="form-group">
+                    <label for="nombre-estrella">Nombre de la estrella</label>
+                    <input type="text" id="nombre-estrella" name="nombre_estrella" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="fecha-encuentro">Fecha del encuentro</label>
+                    <input type="date" id="fecha-encuentro" name="fecha_encuentro" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="lugar-encuentro">Lugar del encuentro</label>
+                    <input type="text" id="lugar-encuentro" name="lugar_encuentro" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="descripcion">Descripción del encuentro</label>
+                    <textarea id="descripcion" name="descripcion" required></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Compartir</button>
+            </form>
+        </section>
+
+        <!-- Lista de publicaciones -->
+        <section class="lista-publicaciones" id="lista-publicaciones">
+            <h2 class="section-title">Todas las observaciones de estrellas</h2>
+
+            {% for publicacion in publicaciones %}
+            <article class="card publicacion">
+                <h3 class="publicacion-titulo">{{ publicacion.nombre_estrella }}</h3>
+                <p class="publicacion-fecha">{{ publicacion.fecha_encuentro[:10] }}</p>
+                <p class="publicacion-lugar">{{ publicacion.lugar_encuentro }}</p>
+                <p class="publicacion-descripcion">{{ publicacion.descripcion }}</p>
+
+                <div class="publicacion-footer">
+                    <div class="likes">
+                        <span class="likes-count">❤️ {{ publicacion.total_likes }}</span>
+                        {% if not publicacion.dio_like %}
+                            <form class="like-form" action="/like/{{ publicacion.id }}" method="POST">
+                                <button type="submit" class="btn btn-like">👍 Me gusta</button>
+                            </form>
+                        {% endif %}
+                    </div>
+
+                    {% if publicacion.usuario_id == session['usuario_id'] %}
+                    <div class="acciones">
+                        <a href="/editar_publicacion/{{ publicacion.id }}" class="btn btn-link">Editar</a>
+                        <form action="/eliminar_publicacion/{{ publicacion.id }}" method="POST">
+                            <button type="submit" class="btn btn-link eliminar">
+                                Eliminar
+                            </button>
+                        </form>
+                    </div>
+                    {% endif %}
+                </div>
+            </article>
+            {% endfor %}
+        </section>
+    </main>
+</body>
+</html>

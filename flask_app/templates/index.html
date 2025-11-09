@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Usuarios</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="main-header">
+        <h1 id="titulo-principal">Stargaze 2</h1>
+    </header>
+
+    <main class="contenido-index">
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="flash-message" role="alert">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <!-- Registro -->
+        <article class="card registro" id="registro-section">
+            <h2 class="card-title">Registro</h2>
+            <form id="form-registro" action="/registrar" method="POST">
+                <div class="form-group">
+                    <label for="nombre">Nombre</label>
+                    <input type="text" id="nombre" name="nombre" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="apellido">Apellido</label>
+                    <input type="text" id="apellido" name="apellido" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email-registro">E-mail</label>
+                    <input type="email" id="email-registro" name="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password-registro">Contraseña</label>
+                    <input type="password" id="password-registro" name="password" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmar-password">Confirmar Contraseña</label>
+                    <input type="password" id="confirmar-password" name="confirmar_password" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Registrar</button>
+            </form>
+        </article>
+
+        <!-- Inicio de sesión -->
+        <article class="card login" id="login-section">
+            <h2 class="card-title">Inicio de sesión</h2>
+            <form id="form-login" action="/iniciar_sesion" method="POST">
+                <div class="form-group">
+                    <label for="email-login">E-mail</label>
+                    <input type="email" id="email-login" name="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password-login">Contraseña</label>
+                    <input type="password" id="password-login" name="password" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Iniciar sesión</button>
+            </form>
+        </article>
+    </main>
+</body>
+</html>
